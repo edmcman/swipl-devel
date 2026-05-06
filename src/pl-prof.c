@@ -254,7 +254,7 @@ startProfiler(prof_status how)
     timer = ITIMER_REAL;
   }
 
-  set_sighandler(sig, sig_profile);
+  set_sighandler(sig, (handler_t)sig_profile);
   timer_signal = sig;
 
   value.it_interval.tv_sec  = 0;
@@ -303,7 +303,7 @@ stopProfiler(void)
     stopItimer();
     activateProfiler(PROF_INACTIVE PASS_LDARG(ld));
 #ifndef __WINDOWS__
-    set_sighandler(timer_signal, SIG_IGN);
+    set_sighandler(timer_signal, (handler_t)SIG_IGN);
     timer_signal = 0;
 #endif
   }
